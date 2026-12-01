@@ -147,30 +147,39 @@ def push_wecom(image, title, summary, kb_url, report_url=""):
     if not hook:
         raise SystemExit("未配置 WECOM_WEBHOOK")
     _quiet_ssl()
-    img = shrink(image, 1.8)
+    # 企微 image 消息：base64 后须 <2MB，故原图压到 1.4MB 以内
+    img = shrink(image, 1.4)
     raw = open(img, "rb").read()
     r = requests.post(hook, json={"msgtype": "image", "image": {
         "base64": base64.b64encode(raw).decode(),
         "md5": hashlib.md5(raw).hexdigest()}}, timeout=60, verify=False)
-    print("图片:", r.text[:150])
-    md = (f"**{title}**\n{summary}"
-          + (f"\n[📄 点击查看全文]({report_url})" if report_url else "")
+    print("wecom image:", r.text[:150])
+    md = (f"## {title}\n{summary}"
+          + (f"\n[📄 点此查看全文]({report_url})" if report_url else "")
           + (f"\n[查看完整知识库]({kb_url})" if kb_url else ""))
-    requests.post(hook, json={"msgtype": "markdown",
-                              "markdown": {"content": md[:4000]}},
-                  timeout=30, verify=False)
+    r2 = requests.post(hook, json={"msgtype": "markdown",
+                                   "markdown": {"content": md[:4000]}},
+                       timeout=30, verify=False)
+    print("wecom markdown:", r2.text[:150])
+    if r2.json().get("errcode") not in (0, None):
+        raise SystemExit(f"企业微信推送失败: {r2.text[:150]}")
 
 
 CHANNELS = {"serverchan": push_serverchan, "pushplus": push_pushplus,
             "wecom": push_wecom}
 
+ENV_OF = {"serverchan": "SERVERCHAN_KEY", "pushplus": "PUSHPLUS_TOKEN",
+          "wecom": "WECOM_WEBHOOK"}
+
+
+def detect_channels():
+    """返回所有已配置的通道：多通道并行，互为兜底。"""
+    return [ch for ch, env in ENV_OF.items() if conf(env)]
+
 
 def detect_channel():
-    for k in ("SERVERCHAN_KEY", "PUSHPLUS_TOKEN", "WECOM_WEBHOOK"):
-        if conf(k):
-            return {"SERVERCHAN_KEY": "serverchan", "PUSHPLUS_TOKEN": "pushplus",
-                    "WECOM_WEBHOOK": "wecom"}[k]
-    return None
+    chs = detect_channels()
+    return chs[0] if chs else None
 
 
 if __name__ == "__main__":
@@ -179,23 +188,46 @@ if __name__ == "__main__":
     ap.add_argument("--title", default="出口要闻日报")
     ap.add_argument("--summary", default="")
     ap.add_argument("--kb-url", default="")
-    ap.add_argument("--channel", choices=list(CHANNELS), default=None)
+    ap.add_argument("--channel", default="",
+                    help="指定通道，逗号分隔；留空=所有已配置通道并行")
     ap.add_argument("--no-host", action="store_true", help="跳过图床上传")
     ap.add_argument("--img-url", default="")
     ap.add_argument("--text-file", default="",
                     help="全文 Markdown 文件，嵌入推送消息（点开即读全文）")
     a = ap.parse_args()
-    ch = a.channel or detect_channel()
-    if not ch:
+
+    if a.channel.strip():
+        chs = [c.strip() for c in a.channel.split(",") if c.strip() in CHANNELS]
+    else:
+        chs = detect_channels()
+    if not chs:
         raise SystemExit("未配置任何推送通道（SERVERCHAN_KEY / PUSHPLUS_TOKEN / "
                          "WECOM_WEBHOOK）")
+
     full_text = ""
     if a.text_file and os.path.exists(a.text_file):
         full_text = open(a.text_file, encoding="utf-8").read()
-    img_url = a.img_url or ("" if a.no_host or ch == "wecom" else host_image(a.image))
     report_url = report_url_for(a.image)
-    if ch == "wecom":
-        CHANNELS[ch](a.image, a.title, a.summary, a.kb_url or conf("KB_URL"), report_url)
-    else:
-        CHANNELS[ch](a.title, a.summary, img_url, a.kb_url or conf("KB_URL"),
-                     report_url, full_text)
+    kb = a.kb_url or conf("KB_URL")
+
+    # 每个通道独立执行：任一失败不影响其他通道送达
+    img_url, ok, fail = "", [], []
+    for ch in chs:
+        try:
+            if ch == "wecom":
+                push_wecom(a.image, a.title, a.summary, kb, report_url)
+            else:
+                if not img_url:
+                    img_url = a.img_url or ("" if a.no_host else host_image(a.image))
+                CHANNELS[ch](a.title, a.summary, img_url, kb, report_url, full_text)
+            ok.append(ch)
+        except SystemExit as e:
+            fail.append(f"{ch}: {e}")
+            print(f"[{ch}] 失败: {e}")
+        except Exception as e:
+            fail.append(f"{ch}: {e}")
+            print(f"[{ch}] 异常: {e}")
+
+    print(f"\n推送完成 → 成功: {ok or '无'} | 失败: {fail or '无'}")
+    if not ok:
+        raise SystemExit("所有通道均失败: " + "; ".join(fail))
