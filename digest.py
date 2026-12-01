@@ -143,7 +143,10 @@ def render(digest_path):
         kpis=kpis, big_num=d["big_stat"]["num"], big_label=d["big_stat"]["label"],
         sections="".join(secs), footer=d["footer"])
 
-    html_path = os.path.join(BASE, "digest_tmp.html")
+    # 全文 HTML 页（推送消息中"点击查看全文"的目标页面）
+    rep_dir = os.path.join(BASE, "report")
+    os.makedirs(rep_dir, exist_ok=True)
+    html_path = os.path.join(rep_dir, f"report_{d['date']}.html")
     open(html_path, "w", encoding="utf-8").write(markup)
 
     png = os.path.join(BASE, f"出口要闻日报_{d['date']}.png")
@@ -155,8 +158,7 @@ def render(digest_path):
         pg.wait_for_timeout(600)
         pg.screenshot(path=png, full_page=True)
         b.close()
-    os.remove(html_path)
-    print(f"长图已生成: {png}")
+    print(f"长图已生成: {png}\n全文页: {html_path}")
     return png
 
 

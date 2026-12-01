@@ -1,0 +1,14 @@
+# 忽略大文件与临时产物
+rulings_pdf/
+policies/
+candidates_*.json
+digest_tmp.html
+init_run.log
+upload_all.log
+__pycache__/
+.webhook
+uploaded.json
+export_policies_pdf/
+digest_20*.json
+出口要闻日报_20*.png
+!/.github/**

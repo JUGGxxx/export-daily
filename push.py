@@ -18,12 +18,25 @@ import base64
 import hashlib
 import json
 import os
+import re
+from datetime import date
 
 import requests
 from PIL import Image
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(BASE, ".webhook")
+
+
+def report_url_for(image):
+    """全文页直链：report/report_日期.html，走 jsDelivr（国内可打开）"""
+    repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if not repo:
+        return ""
+    branch = os.environ.get("JSDELIVR_BRANCH", "main")
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(image))
+    day = m.group(1) if m else str(date.today())
+    return f"https://cdn.jsdelivr.net/gh/{repo}@{branch}/report/report_{day}.html"
 
 
 def conf(key, default=""):
@@ -92,12 +105,13 @@ def host_image(path, dest_name=None):
     raise SystemExit(f"图床上传失败，最后响应: {r.text[:120]}")
 
 
-def push_serverchan(title, summary, img_url, kb_url):
+def push_serverchan(title, summary, img_url, kb_url, report_url=""):
     key = conf("SERVERCHAN_KEY")
     if not key:
         raise SystemExit("未配置 SERVERCHAN_KEY")
     _quiet_ssl()
-    desp = summary + (f"\n\n![出口要闻日报]({img_url})" if img_url else "") \
+    desp = summary + (f"\n\n[📄 **点击查看全文**]({report_url})" if report_url else "") \
+        + (f"\n\n![出口要闻日报]({img_url})" if img_url else "") \
         + (f"\n\n[查看完整知识库]({kb_url})" if kb_url else "")
     r = requests.post(f"https://sctapi.ftqq.com/{key}.send",
                       data={"title": title[:32], "desp": desp},
@@ -107,12 +121,14 @@ def push_serverchan(title, summary, img_url, kb_url):
         raise SystemExit(f"Server酱推送失败: {r.text[:200]}")
 
 
-def push_pushplus(title, summary, img_url, kb_url):
+def push_pushplus(title, summary, img_url, kb_url, report_url=""):
     token = conf("PUSHPLUS_TOKEN")
     if not token:
         raise SystemExit("未配置 PUSHPLUS_TOKEN")
     _quiet_ssl()
     html = (f'<p style="font-size:15px;line-height:1.7;">{summary}</p>'
+            + (f'<p><a href="{report_url}" style="font-size:16px;">📄 点击查看全文</a></p>'
+               if report_url else "")
             + (f'<p><img src="{img_url}" style="width:100%;border-radius:8px;"/></p>'
                if img_url else "")
             + (f'<p><a href="{kb_url}">查看完整知识库</a></p>' if kb_url else ""))
@@ -122,7 +138,7 @@ def push_pushplus(title, summary, img_url, kb_url):
     print("pushplus:", r.status_code, r.text[:300])
 
 
-def push_wecom(image, title, summary, kb_url):
+def push_wecom(image, title, summary, kb_url, report_url=""):
     hook = conf("WECOM_WEBHOOK")
     if not hook:
         raise SystemExit("未配置 WECOM_WEBHOOK")
@@ -133,7 +149,9 @@ def push_wecom(image, title, summary, kb_url):
         "base64": base64.b64encode(raw).decode(),
         "md5": hashlib.md5(raw).hexdigest()}}, timeout=60, verify=False)
     print("图片:", r.text[:150])
-    md = f"**{title}**\n{summary}" + (f"\n[查看完整知识库]({kb_url})" if kb_url else "")
+    md = (f"**{title}**\n{summary}"
+          + (f"\n[📄 点击查看全文]({report_url})" if report_url else "")
+          + (f"\n[查看完整知识库]({kb_url})" if kb_url else ""))
     requests.post(hook, json={"msgtype": "markdown",
                               "markdown": {"content": md[:4000]}},
                   timeout=30, verify=False)
@@ -166,7 +184,8 @@ if __name__ == "__main__":
         raise SystemExit("未配置任何推送通道（SERVERCHAN_KEY / PUSHPLUS_TOKEN / "
                          "WECOM_WEBHOOK）")
     img_url = a.img_url or ("" if a.no_host or ch == "wecom" else host_image(a.image))
+    report_url = report_url_for(a.image)
     if ch == "wecom":
-        CHANNELS[ch](a.image, a.title, a.summary, a.kb_url or conf("KB_URL"))
+        CHANNELS[ch](a.image, a.title, a.summary, a.kb_url or conf("KB_URL"), report_url)
     else:
-        CHANNELS[ch](a.title, a.summary, img_url, a.kb_url or conf("KB_URL"))
+        CHANNELS[ch](a.title, a.summary, img_url, a.kb_url or conf("KB_URL"), report_url)

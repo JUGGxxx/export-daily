@@ -53,7 +53,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           mkdir -p images
           cp "出口要闻日报_$(date +%F).png" images/ 2>/dev/null || true
-          git add images state.json index.csv || true
+          git add images report state.json index.csv || true
           git diff --cached --quiet || git commit -m "daily update $(date +%F) [skip ci]"
           git push
 
