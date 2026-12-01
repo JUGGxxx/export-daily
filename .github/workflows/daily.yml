@@ -57,7 +57,9 @@ jobs:
           git diff --cached --quiet || git commit -m "daily update $(date +%F) [skip ci]"
           git push
 
-      - name: 推送微信
+      - name: 推送微信（多通道并行，任一成功即达）
+        id: push
+        continue-on-error: true
         env:
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
@@ -67,6 +69,11 @@ jobs:
           python push.py --image "出口要闻日报_$(date +%F).png" \
             --title "出口要闻日报 $(date +%-m月%-d日)" \
             --text-file "report/report_$(date +%F).md"
+
+      - name: 推送结果提示
+        if: steps.push.outcome == 'failure'
+        run: |
+          echo "::warning::所有推送通道均失败（常见原因：Server酱免费版 5 条/天配额已用尽）。采集与归档已完成，不受影响。"
 
       - name: 归档当日产物
         uses: actions/upload-artifact@v4

@@ -121,7 +121,10 @@ def push_serverchan(title, summary, img_url, kb_url, report_url="", full_text=""
                       data={"title": title[:32], "desp": desp},
                       timeout=30, verify=False)
     print("serverchan:", r.status_code, r.text[:200])
-    if r.json().get("code") != 0:
+    d = r.json()
+    if d.get("code") == 40001:
+        raise SystemExit("Server酱 免费版当日 5 条配额已用尽（次日 0 点重置）")
+    if d.get("code") != 0:
         raise SystemExit(f"Server酱推送失败: {r.text[:200]}")
 
 
