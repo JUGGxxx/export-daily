@@ -65,7 +65,8 @@ jobs:
           JSDELIVR_BRANCH: ${{ github.ref_name }}
         run: |
           python push.py --image "出口要闻日报_$(date +%F).png" \
-            --title "出口要闻日报 $(date +%-m月%-d日)"
+            --title "出口要闻日报 $(date +%-m月%-d日)" \
+            --text-file "report/report_$(date +%F).md"
 
       - name: 归档当日产物
         uses: actions/upload-artifact@v4

@@ -143,11 +143,31 @@ def render(digest_path):
         kpis=kpis, big_num=d["big_stat"]["num"], big_label=d["big_stat"]["label"],
         sections="".join(secs), footer=d["footer"])
 
-    # 全文 HTML 页（推送消息中"点击查看全文"的目标页面）
+    # Markdown 全文版（嵌入推送消息，Server酱点开即渲染全文）
+    def _md(s):
+        return (str(s).replace("<b>", "**").replace("</b>", "**")
+                .replace("<br>", "\n").replace("&gt;", ">").replace("&lt;", "<")
+                .replace("<em>", "").replace("</em>", ""))
+    md = [f"# {_md(re.sub('<[^>]+>', '', d['title']))}",
+          f"> {_md(d['meta'])}", ""]
+    for s in d["sections"]:
+        md.append(f"## {_md(s['heading'])}\n")
+        for it in s["items"]:
+            code = f"（{_md(it['code'])}）" if it.get("code") else ""
+            md.append(f"**{_md(it['title'])}**{code}  `{_md(it.get('tag',''))}`\n")
+            for p in it.get("points", []):
+                md.append(f"- {_md(p)}")
+            md.append("")
+    md.append("---\n" + _md(d["footer"]).replace("\n", "  \n"))
+    md_text = "\n".join(md)
+
+    # 全文 HTML 页 + 全文 Markdown（推送消息中嵌入）
     rep_dir = os.path.join(BASE, "report")
     os.makedirs(rep_dir, exist_ok=True)
     html_path = os.path.join(rep_dir, f"report_{d['date']}.html")
     open(html_path, "w", encoding="utf-8").write(markup)
+    md_path = os.path.join(rep_dir, f"report_{d['date']}.md")
+    open(md_path, "w", encoding="utf-8").write(md_text)
 
     png = os.path.join(BASE, f"出口要闻日报_{d['date']}.png")
     from playwright.sync_api import sync_playwright
@@ -158,7 +178,7 @@ def render(digest_path):
         pg.wait_for_timeout(600)
         pg.screenshot(path=png, full_page=True)
         b.close()
-    print(f"长图已生成: {png}\n全文页: {html_path}")
+    print(f"长图已生成: {png}\n全文页: {html_path}\n全文MD: {md_path}")
     return png
 
 

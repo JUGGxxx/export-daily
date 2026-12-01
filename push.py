@@ -105,13 +105,17 @@ def host_image(path, dest_name=None):
     raise SystemExit(f"图床上传失败，最后响应: {r.text[:120]}")
 
 
-def push_serverchan(title, summary, img_url, kb_url, report_url=""):
+def push_serverchan(title, summary, img_url, kb_url, report_url="", full_text=""):
     key = conf("SERVERCHAN_KEY")
     if not key:
         raise SystemExit("未配置 SERVERCHAN_KEY")
     _quiet_ssl()
-    desp = summary + (f"\n\n[📄 **点击查看全文**]({report_url})" if report_url else "") \
-        + (f"\n\n![出口要闻日报]({img_url})" if img_url else "") \
+    desp = summary
+    if full_text:
+        desp += "\n\n---\n\n## 📄 全文\n\n" + full_text[:18000]
+    if report_url:
+        desp += f"\n\n[📄 网页版全文]({report_url})"
+    desp += (f"\n\n![出口要闻日报]({img_url})" if img_url else "") \
         + (f"\n\n[查看完整知识库]({kb_url})" if kb_url else "")
     r = requests.post(f"https://sctapi.ftqq.com/{key}.send",
                       data={"title": title[:32], "desp": desp},
@@ -178,14 +182,20 @@ if __name__ == "__main__":
     ap.add_argument("--channel", choices=list(CHANNELS), default=None)
     ap.add_argument("--no-host", action="store_true", help="跳过图床上传")
     ap.add_argument("--img-url", default="")
+    ap.add_argument("--text-file", default="",
+                    help="全文 Markdown 文件，嵌入推送消息（点开即读全文）")
     a = ap.parse_args()
     ch = a.channel or detect_channel()
     if not ch:
         raise SystemExit("未配置任何推送通道（SERVERCHAN_KEY / PUSHPLUS_TOKEN / "
                          "WECOM_WEBHOOK）")
+    full_text = ""
+    if a.text_file and os.path.exists(a.text_file):
+        full_text = open(a.text_file, encoding="utf-8").read()
     img_url = a.img_url or ("" if a.no_host or ch == "wecom" else host_image(a.image))
     report_url = report_url_for(a.image)
     if ch == "wecom":
         CHANNELS[ch](a.image, a.title, a.summary, a.kb_url or conf("KB_URL"), report_url)
     else:
-        CHANNELS[ch](a.title, a.summary, img_url, a.kb_url or conf("KB_URL"), report_url)
+        CHANNELS[ch](a.title, a.summary, img_url, a.kb_url or conf("KB_URL"),
+                     report_url, full_text)
