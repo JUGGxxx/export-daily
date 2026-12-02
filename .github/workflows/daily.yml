@@ -47,6 +47,9 @@ jobs:
       - name: 渲染长图
         run: python digest.py render digest_$(date +%F).json
 
+      - name: 生成移动端逐条详情页（卡片式，整卡可点跳原文）
+        run: python detail.py "report/report_$(date +%F).md"
+
       - name: 提交长图与采集状态（jsDelivr 图床 + 增量去重持久化）
         run: |
           git config user.name "github-actions[bot]"

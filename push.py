@@ -34,15 +34,15 @@ CFG = os.path.join(BASE, ".webhook")
 
 
 def report_url_for(image):
-    """文字版直链：指向 .md（jsDelivr 对 .html 返回 text/plain，会显示源码；
-    .md 是纯文本，点开可直接阅读，不会出现标签乱码）"""
+    """逐条详情页：GitHub Pages 上的 detail_日期.html（移动端卡片列表，整卡可点跳原文）"""
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     if not repo:
         return ""
-    branch = os.environ.get("JSDELIVR_BRANCH", "main")
+    owner, name = repo.split("/", 1)
     m = re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(image))
     day = m.group(1) if m else str(date.today())
-    return f"https://cdn.jsdelivr.net/gh/{repo}@{branch}/report/report_{day}.md"
+    return (f"https://{owner.lower()}.github.io/{name}/"
+            f"report/detail_{day}.html")
 
 
 def md_brief(text, per_section=3, max_chars=1200):
@@ -159,12 +159,9 @@ def push_serverchan(title, summary, img_url, kb_url, report_url="", full_text=""
     parts = []
     if img_url:
         parts.append(f"![出口要闻日报]({img_url})")
-    brief = md_brief(full_text) if full_text else summary
-    if brief:
-        parts.append(brief)
     tail = []
     if report_url:
-        tail.append(f"[📄 文字版全文]({report_url})")
+        tail.append(f"[📖 逐条详情 · 点开可跳原文]({report_url})")
     if kb_url:
         tail.append(f"[📚 完整知识库]({kb_url})")
     if tail:
