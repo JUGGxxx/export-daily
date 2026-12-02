@@ -19,10 +19,15 @@ import hashlib
 import json
 import os
 import re
+import urllib.parse
 from datetime import date
 
 import requests
 from PIL import Image
+
+# 图片直链代理：微信内置浏览器访问 jsDelivr / raw.githubusercontent 常超时，
+# 用国内可用的 GitHub 加速前缀包一层。
+IMG_PROXY = os.environ.get("IMG_PROXY", "https://ghfast.top").rstrip("/")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 CFG = os.path.join(BASE, ".webhook")
@@ -42,27 +47,26 @@ def report_url_for(image):
 
 def md_brief(text, per_section=3, max_chars=1200):
     """把全文 Markdown 压成精简要点：每节只留前 N 条「标题 + 原文链接」。
-    保证消息第一屏是长图，正文不淹没版面。"""
-    out, count, active = [], 0, False
+    Server酱 的换行规则是「两个回车才算换行」，所以块与块之间用 \\n\\n 分隔。"""
+    blocks, count, active = [], 0, False
     for line in text.split("\n"):
         s = line.strip()
         if s.startswith("## "):
-            out.append("\n**" + s[3:].strip() + "**")
+            blocks.append(f"**{s[3:].strip()}**")
             count, active = 0, False
             continue
-        # 条目标题行（以 ** 开头），如 **2027年甘草…公告**  `政策发布`
         if s.startswith("**") and "**" in s[2:]:
             if count < per_section:
-                out.append("· " + s.split("**")[1].strip())
+                blocks.append("- " + s.split("**")[1].strip())
                 count, active = count + 1, True
             else:
                 active = False
             continue
-        if s.startswith("- 原文：") and active and out:
+        if s.startswith("- 原文：") and active and blocks:
             m = re.search(r"\[(.+?)\]\((.+?)\)", s)
             if m:
-                out[-1] += f" [原文]({m.group(2)})"
-    return "\n".join(out).strip()[:max_chars]
+                blocks[-1] += f" [原文]({m.group(2)})"
+    return "\n\n".join(blocks).strip()[:max_chars]
 
 
 def md_sanitize(text):
@@ -106,16 +110,18 @@ def shrink(path, limit_mb=4.5):
 
 
 def host_image(path, dest_name=None):
-    """长图公网直链：
-    GitHub Actions 内：提交到仓库 images/ 目录，走 jsDelivr CDN（国内可达、永久）
-    本地运行：sm.ms（需匿名可用时） -> catbox.moe 兜底
+    """长图公网直链（微信内置浏览器可加载）：
+    GitHub Actions 内：仓库 images/ + 国内 GitHub 加速代理（raw 直连在微信里会超时）
+    本地运行：sm.ms -> catbox.moe 兜底
     """
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     branch = os.environ.get("JSDELIVR_BRANCH", "main")
     name = dest_name or os.path.basename(path)
     if repo:
-        url = f"https://cdn.jsdelivr.net/gh/{repo}@{branch}/images/{name}"
-        print("图床: jsdelivr (repo:", repo + ")")
+        raw = (f"https://raw.githubusercontent.com/{repo}/{branch}/images/"
+               + urllib.parse.quote(name))
+        url = f"{IMG_PROXY}/{raw}"
+        print("图床: ghfast 加速代理 ->", url[:90] + "...")
         return url
     img = shrink(path)
     try:
