@@ -46,6 +46,9 @@ h2:before{{content:"";position:absolute;left:0;top:2px;bottom:2px;width:4px;
 .card .tag{{display:inline-block;font-size:11px;color:#5a7396;background:#eef2f8;
   padding:1px 7px;border-radius:5px;margin-left:6px;vertical-align:2px}}
 .card .t{{font-size:15.5px;font-weight:600;line-height:1.5;color:#16233c}}
+.card .b{{font-size:13.5px;color:#4a5b78;line-height:1.62;margin-top:8px;
+  background:#f5f8fd;border-radius:8px;padding:8px 10px}}
+.card .b i{{font-style:normal;color:#1f47a8;font-weight:600}}
 .card .d{{font-size:12px;color:#93a0b5;margin-top:7px}}
 .card:after{{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-50%);
   font-size:24px;color:#c3cddd;font-weight:300}}
@@ -79,10 +82,14 @@ def parse(md):
             title = s.split("**")[1].strip()
             tag = re.search(r"`(.+?)`", s)
             item = {"title": title, "tag": tag.group(1) if tag else "",
-                    "date": "", "url": ""}
+                    "date": "", "url": "", "brief": ""}
             cur["items"].append(item)
             continue
         if item is None:
+            continue
+        m = re.search(r"要点[：:]*\**\s*(\S.{10,})", s)
+        if m:
+            item["brief"] = m.group(1).strip()
             continue
         m = re.search(r"(?:采集日期|发布日期)[：:]\**\s*(\d{4}-\d{2}-\d{2})", s)
         if m:
@@ -119,10 +126,12 @@ def build(md_path, out_path=None):
             url = html.escape(it["url"] or "#")
             tag = (f'<span class="tag">{html.escape(it["tag"])}</span>'
                    if it["tag"] else "")
+            brief = (f'<div class="b"><i>要点</i> {html.escape(it["brief"])}</div>'
+                     if it.get("brief") else "")
             date = (f'<div class="d">{html.escape(it["date"])}</div>'
                     if it["date"] else "")
             cards.append(f'<a class="card" href="{url}" target="_blank" rel="noopener">'
-                         f'<div class="t">{html.escape(it["title"])}{tag}</div>{date}</a>')
+                         f'<div class="t">{html.escape(it["title"])}{tag}</div>{brief}{date}</a>')
         blocks.append(f'<section><h2>{html.escape(head)}</h2>{"".join(cards)}</section>')
 
     day_cn = f"{int(day[5:7])}月{int(day[8:10])}日" if day else ""

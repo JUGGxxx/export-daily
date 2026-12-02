@@ -70,6 +70,123 @@ STATE_FILE = os.path.join(BASE, "state.json")
 INDEX_FILE = os.path.join(BASE, "index.csv")
 
 
+# ---------------------------------------------------------------- 正文摘要
+NAV_NOISE = ("English", "繁體", "无障碍", "用户空间", "当前位置", "首页", "网站地图",
+             "打印本页", "分享到", "关闭窗口", "上一篇", "下一篇")
+
+BRIEF_SNIPPET = '''
+import asyncio, json, sys
+from playwright.async_api import async_playwright
+UA = "%s"
+urls = json.load(open(sys.argv[1], encoding="utf-8"))
+
+async def grab(ctx, u):
+    pg = await ctx.new_page()
+    try:
+        for _ in range(2):
+            try:
+                await pg.goto(u, wait_until="domcontentloaded", timeout=45000)
+            except Exception:
+                pass
+            await pg.wait_for_timeout(3500)
+            if len(await pg.content()) > 5000:
+                break
+        txt = await pg.evaluate("""() => {
+            const out = [];
+            document.querySelectorAll("p,div.content,div.article,td").forEach(e => {
+                const t = (e.innerText || "").trim();
+                if (t.length > 25 && t.length < 400) out.push(t);
+            });
+            return out.slice(0, 15);
+        }""")
+        return u, txt
+    except Exception:
+        return u, []
+    finally:
+        await pg.close()
+
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(headless=False,
+            args=["--no-sandbox", "--disable-blink-features=AutomationControlled"])
+        ctx = await b.new_context(user_agent=UA, viewport={"width":1440,"height":900},
+                                  locale="zh-CN")
+        res = {}
+        for i in range(0, len(urls), 3):
+            for u, t in await asyncio.gather(*[grab(ctx, x) for x in urls[i:i+3]]):
+                res[u] = t
+        print("BRIEFS:" + json.dumps(res, ensure_ascii=False))
+        await b.close()
+
+asyncio.run(main())
+'''
+
+
+def brief_text(cands, limit=88):
+    """从候选段落里挑第一条有效正文，截到一句完整的话（优先句末标点）"""
+    for t in cands:
+        s = re.sub(r"&nbsp;|&#xa0;|\u00a0", " ", str(t))
+        s = re.sub(r"\s+", " ", s).strip()
+        if len(s) < 20:
+            continue
+        if any(k in s[:14] for k in NAV_NOISE):
+            continue
+        if len(re.findall(r"[\u4e00-\u9fa5]", s)) < 12:
+            continue
+        if len(s) <= limit:
+            return s
+        win = s[:limit]
+        for mark in ("。", "！", "？", "；", "：", "）"):
+            cut = win.rfind(mark)
+            if cut >= 30:
+                return win[:cut + 1]
+        cut = win.rfind("，")
+        if cut >= 60:
+            return win[:cut + 1]
+        return win.rstrip("，、；：") + "…"
+    return ""
+
+
+def fetch_brief_requests(url, timeout=15):
+    """普通 GET 抓正文首段（商务部/出口管制网可用）"""
+    try:
+        r = requests.get(url, timeout=timeout, verify=False,
+                         headers={"User-Agent": UA})
+        r.encoding = r.apparent_encoding or "utf-8"
+        h = r.text
+        body = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", h, flags=re.S | re.I)
+        ps = [re.sub(r"<[^>]+>", "", p) for p in
+              re.findall(r"<p[^>]*>(.*?)</p>", body, flags=re.S | re.I)]
+        ps += re.findall(r'<meta[^>]+name=["\']description["\'][^>]*content=["\']([^"\']+)',
+                         h, re.I)
+        return brief_text(ps)
+    except Exception:
+        return ""
+
+
+def fetch_briefs_playwright(urls, timeout=420):
+    """海关主站有瑞数反爬，用有头浏览器批量取正文（3 并发）"""
+    urls = [u for u in urls if u][:20]
+    if not urls:
+        return {}
+    os.makedirs("/tmp/kbtool", exist_ok=True)
+    uf, sf = "/tmp/kbtool/brief_urls.json", "/tmp/kbtool/brief_fetch.py"
+    json.dump(urls, open(uf, "w", encoding="utf-8"), ensure_ascii=False)
+    open(sf, "w", encoding="utf-8").write(BRIEF_SNIPPET % UA)
+    try:
+        proc = subprocess.run(["xvfb-run", "-a", sys.executable, sf, uf],
+                              capture_output=True, text=True, timeout=timeout)
+        out = proc.stdout
+        i = out.find("BRIEFS:")
+        if i < 0:
+            print(f"  ! 摘要无输出: {(proc.stderr or '')[-120:]}")
+            return {}
+        return json.loads(out[i + 7:].strip())
+    except Exception as e:
+        print(f"  ! 摘要抓取失败: {str(e)[:90]}")
+        return {}
+
+
 # ---------------------------------------------------------------- 预裁定决定书
 def get_session():
     """获取会话：GET 查询页拿 anti-forgery token + cookie"""
@@ -261,6 +378,7 @@ def harvest_mofcom(state, max_items=20):
                           "栏目": "商务部政策发布",
                           "抓取日期": str(date.today())})
     for it in items[:max_items]:
+        it["摘要"] = fetch_brief_requests(it["URL"])
         state["mofcom"][it["URL"]] = it
         print(f"  + [商务部] {it['标题'][:38]}")
     return items[:max_items]
@@ -302,6 +420,7 @@ def harvest_exportcontrol(state, max_items=20):
                           "日期": (row.get("publishTimeStr") or "")[:10],
                           "抓取日期": str(date.today())})
     for it in items[:max_items]:
+        it["摘要"] = fetch_brief_requests(it["URL"])
         state["exportcontrol"][it["URL"]] = it
         print(f"  + [管制] {it['栏目'].split('·')[1]} | {it['标题'][:36]}")
 
@@ -399,10 +518,16 @@ def harvest_customs(state, max_items=20):
         dm = re.search(r"(20\d\d-\d\d-\d\d)", t)
         items.append({"标题": t, "URL": l["url"], "栏目": "海关总署公告",
                       "日期": dm.group(1) if dm else "", "抓取日期": str(date.today())})
-    for it in items[:max_items]:
+    sel = items[:max_items]
+    if sel:
+        print(f"  抓取 {len(sel)} 条公告正文摘要…")
+        briefs = fetch_briefs_playwright([it["URL"] for it in sel])
+        for it in sel:
+            it["摘要"] = brief_text(briefs.get(it["URL"], []))
+    for it in sel:
         state["customs"][it["URL"]] = it
         print(f"  + [海关] {it['标题'][:38]}")
-    return items[:max_items]
+    return sel
 
 
 # ---------------------------------------------------------------- 索引输出

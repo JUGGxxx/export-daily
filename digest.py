@@ -43,7 +43,8 @@ def collect(day=None):
             score = sum(1 for k in EXPORT_KEYS if k in title)
             if score:
                 out.append({"来源": src, "标题": title, "URL": url,
-                            "相关度": score, "抓取日期": it.get("抓取日期", "")})
+                            "相关度": score, "抓取日期": it.get("抓取日期", ""),
+                            "摘要": it.get("摘要", "")})
     out.sort(key=lambda x: -x["相关度"])
     path = os.path.join(BASE, f"candidates_{day}.json")
     json.dump(out, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -102,6 +103,10 @@ h2{{font-size:34px;font-weight:800;margin:14px 0 24px;padding-left:18px;
 .card li b{{color:#1c2434;}}
 .foot{{margin:34px 0 0;padding:22px 0 0;border-top:1px dashed #c9d3e6;font-size:17px;
   color:#7b88a3;line-height:1.7;}}
+.tip{{margin:32px 0 0;padding:22px 26px;background:#e8f0ff;border:2px solid #b9cdf5;
+  border-radius:16px;font-size:21px;color:#1f4fd8;line-height:1.6;text-align:center;
+  font-weight:700;letter-spacing:.3px;}}
+.tip span{{display:block;font-size:17px;font-weight:400;color:#4a6ba8;margin-top:6px;}}
 </style></head><body>
 <div class="cover">
   <span class="pill">{pill}</span>
@@ -114,6 +119,7 @@ h2{{font-size:34px;font-weight:800;margin:14px 0 24px;padding-left:18px;
 </div>
 <div class="body">
 {sections}
+<div class="tip">完整内容与原文链接<br><span>请点击文章底部的「逐条详情 · 点开可跳原文」</span></div>
 <div class="foot">{footer}</div>
 </div>
 </body></html>"""

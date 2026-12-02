@@ -76,7 +76,9 @@ def build(day):
                    else f"采集日期：<b>{day}</b>"]
             if it.get("税号"):
                 pts.append(f"决定税号：<b>{it['税号']}</b>，全文 PDF 已归档")
-            pts.append(f'原文：<a href="{it.get("URL","")}">点击查看</a>')
+            if it.get("摘要"):
+                pts.append(f"<b>要点：</b>{it['摘要']}")
+            pts.append("原文：点底部「逐条详情」可跳转")
             cards.append({"code": code, "title": title, "tag": tag, "points": pts})
         sections.append({"heading": tpl.format(n=len(rows)), "color": color,
                          "items": cards})
