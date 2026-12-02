@@ -26974,6 +26974,58 @@
    "失效原因": "",
    "PDF文件": "R-2-4700-2026-0140_85437099.pdf",
    "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=88887673-4548-4911-aa6b-d5a7814e6a7c"
+  },
+  "2a0b34e9-f90f-408f-af4a-d53a1379fb6f": {
+   "SOURCE_GUID": "2a0b34e9-f90f-408f-af4a-d53a1379fb6f",
+   "编号": "R-2-9000-2026-0007",
+   "决定税号": "27101926",
+   "商品名称": "新能源液体烃类混合工业燃料",
+   "规格型号": "NY-WL-67",
+   "发布单位": "西安海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-9000-2026-0007_27101926.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=2a0b34e9-f90f-408f-af4a-d53a1379fb6f"
+  },
+  "49ea80da-24e2-42a3-b78d-8af269ff3de2": {
+   "SOURCE_GUID": "49ea80da-24e2-42a3-b78d-8af269ff3de2",
+   "编号": "R-2-4300-2026-0003",
+   "决定税号": "63062910",
+   "商品名称": "宠物帐篷",
+   "规格型号": "宠物帐篷，米白色，100%全棉帆布+辐射松木+塑料，产品尺寸（安装后）75*75*83cm",
+   "发布单位": "济南海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-4300-2026-0003_63062910.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=49ea80da-24e2-42a3-b78d-8af269ff3de2"
+  },
+  "42c5cae8-565d-48b5-9efb-770c48203bed": {
+   "SOURCE_GUID": "42c5cae8-565d-48b5-9efb-770c48203bed",
+   "编号": "R-2-2300-2026-0167",
+   "决定税号": "85076000",
+   "商品名称": "智能眼镜充电盒（含电池）",
+   "规格型号": "型号：1AT25002500；规格尺寸：166.64mm* 66.52mm* 49.88mm；",
+   "发布单位": "南京海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-2300-2026-0167_85076000.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=42c5cae8-565d-48b5-9efb-770c48203bed"
+  },
+  "7e4c9623-e779-4afb-838a-5911519b4641": {
+   "SOURCE_GUID": "7e4c9623-e779-4afb-838a-5911519b4641",
+   "编号": "R-2-2300-2026-0166",
+   "决定税号": "84212199",
+   "商品名称": "油水分离装置",
+   "规格型号": "品牌：JOWA，型号：OWS 10.0",
+   "发布单位": "南京海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-2300-2026-0166_84212199.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=7e4c9623-e779-4afb-838a-5911519b4641"
   }
  },
  "mofcom": {
@@ -27096,6 +27148,18 @@
    "URL": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_bba6500932604fb6aa68a6f3b9afdf16.html",
    "栏目": "商务部政策发布",
    "抓取日期": "2026-12-01"
+  },
+  "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_e35f2f6053f043f8bdad5921d518cb3d.html": {
+   "标题": "商务部公告2026年第66号 就欧盟碳边境调节机制及其扩大适用范围提案对中国贸易的影响公开征求意见",
+   "URL": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_e35f2f6053f043f8bdad5921d518cb3d.html",
+   "栏目": "商务部政策发布",
+   "抓取日期": "2026-12-02"
+  },
+  "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_66a5df7822f1441fa3570a124c4748da.html": {
+   "标题": "2027年甘草及甘草制品出口配额招标公告",
+   "URL": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_66a5df7822f1441fa3570a124c4748da.html",
+   "栏目": "商务部政策发布",
+   "抓取日期": "2026-12-02"
   }
  },
  "customs": {
@@ -27238,9 +27302,23 @@
    "栏目": "海关总署公告",
    "日期": "",
    "抓取日期": "2026-12-01"
+  },
+  "http://www.customs.gov.cn/customs/2026-12/02/article_2026120209360388164.html": {
+   "标题": "海关总署公告2026年第167号（关于报关企业依法履行合理审查义务相关事项的公告）",
+   "URL": "http://www.customs.gov.cn/customs/2026-12/02/article_2026120209360388164.html",
+   "栏目": "海关总署公告",
+   "日期": "",
+   "抓取日期": "2026-12-02"
+  },
+  "http://www.customs.gov.cn/customs/2026-12/02/article_2026120208495749713.html": {
+   "标题": "海关总署公告2026年第166号（关于发布《长春2027第33届世界大学生冬季运动会海关通关须知》的公告）",
+   "URL": "http://www.customs.gov.cn/customs/2026-12/02/article_2026120208495749713.html",
+   "栏目": "海关总署公告",
+   "日期": "",
+   "抓取日期": "2026-12-02"
   }
  },
- "last_run": "2026-12-01 02:48",
+ "last_run": "2026-12-02 02:50",
  "exportcontrol": {
   "https://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202611/1339.html": {
    "标题": "中华人民共和国两用物项出口管制清单",
