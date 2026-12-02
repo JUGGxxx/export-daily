@@ -39,6 +39,19 @@ def report_url_for(image):
     return f"https://cdn.jsdelivr.net/gh/{repo}@{branch}/report/report_{day}.html"
 
 
+def md_sanitize(text):
+    """推送前兜底：Server酱/企微的 Markdown 渲染器不认 HTML 标签，
+    把残留的 <a href> 转成 [文字](URL)，并清掉常见行内标签。"""
+    text = re.sub(r'<a\s+[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>',
+                  r'[\2](\1)', text, flags=re.S | re.I)
+    text = re.sub(r'<a\s+[^>]*>(.*?)</a>', r'\1', text, flags=re.S | re.I)
+    text = re.sub(r'<br\s*/?>', '\n', text, flags=re.I)
+    for t in ("b", "strong", "em", "i", "u", "span", "font", "small", "sub", "sup"):
+        text = re.sub(rf'</?{t}\s*/?>', '', text, flags=re.I)
+    text = re.sub(r'<(?!/?(?:a)\b)[a-zA-Z/][^>]{0,80}>', '', text)
+    return text.replace("&nbsp;", " ").replace("&amp;", "&")
+
+
 def conf(key, default=""):
     v = os.environ.get(key, "").strip()
     if v:
@@ -209,7 +222,8 @@ if __name__ == "__main__":
 
     full_text = ""
     if a.text_file and os.path.exists(a.text_file):
-        full_text = open(a.text_file, encoding="utf-8").read()
+        full_text = md_sanitize(open(a.text_file, encoding="utf-8").read())
+    a.summary = md_sanitize(a.summary or "")
     report_url = report_url_for(a.image)
     kb = a.kb_url or conf("KB_URL")
 

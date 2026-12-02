@@ -145,8 +145,15 @@ def render(digest_path):
 
     # Markdown 全文版（嵌入推送消息，Server酱点开即渲染全文）
     def _md(s):
-        return (str(s).replace("<b>", "**").replace("</b>", "**")
-                .replace("<br>", "\n").replace("&gt;", ">").replace("&lt;", "<")
+        s = str(s)
+        # 先把 <a href="URL">文字</a> 转成 Markdown 链接，避免标签裸露
+        s = re.sub(r'<a\s+[^>]*href=["\']([^"\']+)["\'][^>]*>(.*?)</a>',
+                   r'[\2](\1)', s, flags=re.S | re.I)
+        s = re.sub(r'<a\s+[^>]*>(.*?)</a>', r'\1', s, flags=re.S | re.I)
+        return (s.replace("<b>", "**").replace("</b>", "**")
+                .replace("<strong>", "**").replace("</strong>", "**")
+                .replace("<br/>", "\n").replace("<br />", "\n").replace("<br>", "\n")
+                .replace("&gt;", ">").replace("&lt;", "<").replace("&amp;", "&")
                 .replace("<em>", "").replace("</em>", ""))
     md = [f"# {_md(re.sub('<[^>]+>', '', d['title']))}",
           f"> {_md(d['meta'])}", ""]
