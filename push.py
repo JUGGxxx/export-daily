@@ -29,14 +29,40 @@ CFG = os.path.join(BASE, ".webhook")
 
 
 def report_url_for(image):
-    """全文页直链：report/report_日期.html，走 jsDelivr（国内可打开）"""
+    """文字版直链：指向 .md（jsDelivr 对 .html 返回 text/plain，会显示源码；
+    .md 是纯文本，点开可直接阅读，不会出现标签乱码）"""
     repo = os.environ.get("GITHUB_REPOSITORY", "").strip()
     if not repo:
         return ""
     branch = os.environ.get("JSDELIVR_BRANCH", "main")
     m = re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(image))
     day = m.group(1) if m else str(date.today())
-    return f"https://cdn.jsdelivr.net/gh/{repo}@{branch}/report/report_{day}.html"
+    return f"https://cdn.jsdelivr.net/gh/{repo}@{branch}/report/report_{day}.md"
+
+
+def md_brief(text, per_section=3, max_chars=1200):
+    """把全文 Markdown 压成精简要点：每节只留前 N 条「标题 + 原文链接」。
+    保证消息第一屏是长图，正文不淹没版面。"""
+    out, count, active = [], 0, False
+    for line in text.split("\n"):
+        s = line.strip()
+        if s.startswith("## "):
+            out.append("\n**" + s[3:].strip() + "**")
+            count, active = 0, False
+            continue
+        # 条目标题行（以 ** 开头），如 **2027年甘草…公告**  `政策发布`
+        if s.startswith("**") and "**" in s[2:]:
+            if count < per_section:
+                out.append("· " + s.split("**")[1].strip())
+                count, active = count + 1, True
+            else:
+                active = False
+            continue
+        if s.startswith("- 原文：") and active and out:
+            m = re.search(r"\[(.+?)\]\((.+?)\)", s)
+            if m:
+                out[-1] += f" [原文]({m.group(2)})"
+    return "\n".join(out).strip()[:max_chars]
 
 
 def md_sanitize(text):
@@ -123,13 +149,21 @@ def push_serverchan(title, summary, img_url, kb_url, report_url="", full_text=""
     if not key:
         raise SystemExit("未配置 SERVERCHAN_KEY")
     _quiet_ssl()
-    desp = summary
-    if full_text:
-        desp += "\n\n---\n\n## 📄 全文\n\n" + full_text[:18000]
+    # 版面顺序：长图置顶（第一屏就是报纸版式）-> 精简要点 -> 文字版链接
+    parts = []
+    if img_url:
+        parts.append(f"![出口要闻日报]({img_url})")
+    brief = md_brief(full_text) if full_text else summary
+    if brief:
+        parts.append(brief)
+    tail = []
     if report_url:
-        desp += f"\n\n[📄 网页版全文]({report_url})"
-    desp += (f"\n\n![出口要闻日报]({img_url})" if img_url else "") \
-        + (f"\n\n[查看完整知识库]({kb_url})" if kb_url else "")
+        tail.append(f"[📄 文字版全文]({report_url})")
+    if kb_url:
+        tail.append(f"[📚 完整知识库]({kb_url})")
+    if tail:
+        parts.append(" · ".join(tail))
+    desp = "\n\n".join(parts)
     r = requests.post(f"https://sctapi.ftqq.com/{key}.send",
                       data={"title": title[:32], "desp": desp},
                       timeout=30, verify=False)
@@ -139,6 +173,7 @@ def push_serverchan(title, summary, img_url, kb_url, report_url="", full_text=""
         raise SystemExit("Server酱 免费版当日 5 条配额已用尽（次日 0 点重置）")
     if d.get("code") != 0:
         raise SystemExit(f"Server酱推送失败: {r.text[:200]}")
+    print("desp 预览:\n" + desp[:600])
 
 
 def push_pushplus(title, summary, img_url, kb_url, report_url=""):
