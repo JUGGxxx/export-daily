@@ -8,6 +8,7 @@
 用法：python detail.py report/report_2026-12-02.md
 """
 import html
+import json
 import os
 import re
 import sys
@@ -52,6 +53,7 @@ h2:before{{content:"";position:absolute;left:0;top:2px;bottom:2px;width:4px;
 .card .d{{font-size:12px;color:#93a0b5;margin-top:7px}}
 .card:after{{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-50%);
   font-size:24px;color:#c3cddd;font-weight:300}}
+.card.no-link:after{{content:none}}
 .foot{{padding:26px 20px 10px;font-size:11.5px;color:#93a0b5;line-height:1.8;text-align:center}}
 .foot b{{color:#5a7396;font-weight:600}}
 </style></head><body>
@@ -101,6 +103,62 @@ def parse(md):
     return secs
 
 
+def fill_urls(secs, md_path, day):
+    """md 正文里没有原文链接时，从同日 digest_*.json / candidates_*.json / state.json
+    补全。（长图卡片只写「点底部逐条详情」，链接不落在文字里）"""
+    if not day:
+        return 0
+    d = os.path.abspath(os.path.dirname(md_path))
+    roots = [d, os.path.dirname(d), os.path.dirname(os.path.abspath(__file__))]
+
+    amap = {}
+
+    def put(title, url):
+        t = re.sub(r"\s+", "", title or "")
+        u = (url or "").strip()
+        if t and u and u.startswith("http"):
+            amap.setdefault(t, u)
+
+    for r in roots:
+        p = os.path.join(r, f"digest_{day}.json")
+        if os.path.exists(p):
+            try:
+                for s in json.load(open(p, encoding="utf-8")).get("sections", []):
+                    for it in s.get("items", []):
+                        put(it.get("title", ""), it.get("url", ""))
+            except Exception:
+                pass
+        p = os.path.join(r, f"candidates_{day}.json")
+        if os.path.exists(p):
+            try:
+                for it in json.load(open(p, encoding="utf-8")):
+                    put(it.get("标题", ""), it.get("URL", ""))
+            except Exception:
+                pass
+        p = os.path.join(r, "state.json")
+        if os.path.exists(p):
+            try:
+                st = json.load(open(p, encoding="utf-8"))
+                for k in ("customs", "mofcom", "exportcontrol"):
+                    for u, v in st.get(k, {}).items():
+                        put(v.get("标题", ""), u)
+                for u, v in st.get("rulings", {}).items():
+                    put(v.get("商品名称", ""), v.get("详情页URL", ""))
+            except Exception:
+                pass
+
+    n = 0
+    for s in secs:
+        for it in s["items"]:
+            if it["url"]:
+                continue
+            u = amap.get(re.sub(r"\s+", "", it["title"]), "")
+            if u:
+                it["url"] = u
+                n += 1
+    return n
+
+
 def build(md_path, out_path=None):
     md = open(md_path, encoding="utf-8").read()
     # 兼容旧格式：把裸露的 <a href> 统一成 Markdown 链接
@@ -111,9 +169,11 @@ def build(md_path, out_path=None):
         m = re.search(r"(\d{4}-\d{2}-\d{2})", md)
         day = m.group(1) if m else ""
     secs = parse(md)
+    filled = fill_urls(secs, md_path, day)
 
     secs = [s for s in secs if s["items"]]
     total = sum(len(s["items"]) for s in secs)
+    linked = sum(1 for s in secs for it in s["items"] if it["url"])
     kpis = "".join(
         f'<div><b>{len(s["items"])}</b><span>{html.escape(s["title"].split("、")[-1].split("（")[0])}</span></div>'
         for s in secs[:3])
@@ -123,15 +183,20 @@ def build(md_path, out_path=None):
         head = s["title"]
         cards = []
         for it in s["items"]:
-            url = html.escape(it["url"] or "#")
+            has_link = bool(it["url"])
+            url = html.escape(it["url"]) if has_link else ""
             tag = (f'<span class="tag">{html.escape(it["tag"])}</span>'
                    if it["tag"] else "")
             brief = (f'<div class="b"><i>要点</i> {html.escape(it["brief"])}</div>'
                      if it.get("brief") else "")
             date = (f'<div class="d">{html.escape(it["date"])}</div>'
                     if it["date"] else "")
-            cards.append(f'<a class="card" href="{url}" target="_blank" rel="noopener">'
-                         f'<div class="t">{html.escape(it["title"])}{tag}</div>{brief}{date}</a>')
+            inner = f'<div class="t">{html.escape(it["title"])}{tag}</div>{brief}{date}'
+            if has_link:
+                cards.append(f'<a class="card" href="{url}" target="_blank" '
+                             f'rel="noopener">{inner}</a>')
+            else:
+                cards.append(f'<div class="card no-link">{inner}</div>')
         blocks.append(f'<section><h2>{html.escape(head)}</h2>{"".join(cards)}</section>')
 
     day_cn = f"{int(day[5:7])}月{int(day[8:10])}日" if day else ""
@@ -140,7 +205,12 @@ def build(md_path, out_path=None):
     out_path = out_path or os.path.join(
         os.path.dirname(md_path), f"detail_{day}.html")
     open(out_path, "w", encoding="utf-8").write(page)
-    print(f"详情页: {out_path}（{total} 条卡片）")
+    msg = f"详情页: {out_path}（{total} 条卡片，{linked} 条可跳原文"
+    if filled:
+        msg += f"，其中 {filled} 条由 JSON 补链接"
+    if total > linked:
+        msg += f"，{total - linked} 条无原文链接"
+    print(msg + "）")
     return out_path
 
 

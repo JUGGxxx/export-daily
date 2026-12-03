@@ -90,7 +90,9 @@ def build(day):
             if it.get("摘要"):
                 pts.append(f"<b>要点：</b>{it['摘要']}")
             pts.append("原文：点底部「逐条详情」可跳转")
-            cards.append({"code": code, "title": title, "tag": tag, "points": pts})
+            # url 只给详情页（detail.py）用，不进长图版面
+            cards.append({"code": code, "title": title, "tag": tag, "points": pts,
+                          "url": it.get("URL", "")})
         sections.append({"heading": tpl.format(n=len(rows)), "color": color,
                          "items": cards})
         kpis.append({"num": str(len(rows)), "label": src, "color":
