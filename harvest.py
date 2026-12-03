@@ -131,6 +131,10 @@ def brief_text(cands, limit=88):
             continue
         if any(k in s[:14] for k in NAV_NOISE):
             continue
+        # 跳过公文元信息行（【发布文号】【索引号】、发文机关等）
+        if s.startswith("【") or any(k in s[:24] for k in
+                ("发布文号", "索引号", "发文机关", "成文日期", "主题分类", "发文字号")):
+            continue
         if len(re.findall(r"[\u4e00-\u9fa5]", s)) < 12:
             continue
         if len(s) <= limit:
@@ -147,19 +151,33 @@ def brief_text(cands, limit=88):
     return ""
 
 
+def _parse_brief(h):
+    body = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", h, flags=re.S | re.I)
+    ps = [re.sub(r"<[^>]+>", "", p) for p in
+          re.findall(r"<p[^>]*>(.*?)</p>", body, flags=re.S | re.I)]
+    ps += re.findall(r'<meta[^>]+name=["\']description["\'][^>]*content=["\']([^"\']+)',
+                     h, re.I)
+    return brief_text(ps)
+
+
 def fetch_brief_requests(url, timeout=15):
-    """普通 GET 抓正文首段（商务部/出口管制网可用）"""
+    """普通 GET 抓正文首段（商务部政策发布可用）"""
     try:
         r = requests.get(url, timeout=timeout, verify=False,
                          headers={"User-Agent": UA})
         r.encoding = r.apparent_encoding or "utf-8"
-        h = r.text
-        body = re.sub(r"<(script|style)[^>]*>.*?</\1>", "", h, flags=re.S | re.I)
-        ps = [re.sub(r"<[^>]+>", "", p) for p in
-              re.findall(r"<p[^>]*>(.*?)</p>", body, flags=re.S | re.I)]
-        ps += re.findall(r'<meta[^>]+name=["\']description["\'][^>]*content=["\']([^"\']+)',
-                         h, re.I)
-        return brief_text(ps)
+        return _parse_brief(r.text)
+    except Exception:
+        return ""
+
+
+def fetch_brief_session(sess, url, referer="", timeout=20):
+    """带会话抓正文（出口管制网必须带 cookie + Referer，否则返回空/乱码）"""
+    try:
+        hd = {"Referer": referer} if referer else {}
+        r = sess.get(url, timeout=timeout, headers=hd)
+        r.encoding = r.apparent_encoding or "utf-8"
+        return _parse_brief(r.text)
     except Exception:
         return ""
 
@@ -420,7 +438,7 @@ def harvest_exportcontrol(state, max_items=20):
                           "日期": (row.get("publishTimeStr") or "")[:10],
                           "抓取日期": str(date.today())})
     for it in items[:max_items]:
-        it["摘要"] = fetch_brief_requests(it["URL"])
+        it["摘要"] = fetch_brief_session(s, it["URL"], EC_BASE + "/")
         state["exportcontrol"][it["URL"]] = it
         print(f"  + [管制] {it['栏目'].split('·')[1]} | {it['标题'][:36]}")
 

@@ -12,3 +12,7 @@ export_policies_pdf/
 digest_20*.json
 出口要闻日报_20*.png
 !/.github/**
+
+# 长图需要随仓库发布（供 CDN 与 Pages 引用）
+!images/
+!images/*.png

@@ -34,7 +34,8 @@ def build(day):
     for url, it in st.get("exportcontrol", {}).items():
         if it.get("抓取日期") == day:
             items.append({"来源": "出口管制信息网", "标题": it.get("标题", ""),
-                          "URL": url, "日期": it.get("日期", "")})
+                          "URL": url, "日期": it.get("日期", ""),
+                          "摘要": it.get("摘要", "")})
     for url, it in st.get("rulings", {}).items():
         # 预裁定记录无抓取日期字段，用生成的 PDF 文件时间判断是否当日新增
         pdf = it.get("PDF文件", "")
@@ -48,6 +49,16 @@ def build(day):
             continue
         items.append({"来源": "预裁定", "标题": it["商品名称"],
                       "URL": it.get("详情页URL", ""), "税号": it.get("决定税号", "")})
+
+    # 同一公告可能同时出现在多个栏目，按标题去重
+    seen_t, uniq = set(), []
+    for it in items:
+        k = (it.get("来源", ""), re.sub(r"\s+", "", it.get("标题", "")))
+        if k in seen_t:
+            continue
+        seen_t.add(k)
+        uniq.append(it)
+    items = uniq
 
     if not items:
         print(f"{day} 无新条目，生成空日报")
