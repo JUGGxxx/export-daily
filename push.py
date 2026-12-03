@@ -19,6 +19,7 @@ import hashlib
 import json
 import os
 import re
+import time
 import urllib.parse
 from datetime import date
 
@@ -41,8 +42,12 @@ def report_url_for(image):
     owner, name = repo.split("/", 1)
     m = re.search(r"(\d{4}-\d{2}-\d{2})", os.path.basename(image))
     day = m.group(1) if m else str(date.today())
+    # 带版本参数，避免微信/Pages CDN 缓存到当天早些时候的旧页面
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     "report", f"detail_{day}.html")
+    ver = int(os.path.getmtime(p)) if os.path.exists(p) else int(time.time())
     return (f"https://{owner.lower()}.github.io/{name}/"
-            f"report/detail_{day}.html")
+            f"report/detail_{day}.html?v={ver}")
 
 
 def md_brief(text, per_section=3, max_chars=1200):
