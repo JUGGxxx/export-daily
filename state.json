@@ -27104,6 +27104,19 @@
    "失效原因": "",
    "PDF文件": "R-2-3500-2026-0089_74032100.pdf",
    "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=6ddf0d1f-f434-4211-b4f7-603cdf811706"
+  },
+  "2d1d3b16-68b6-41db-b871-f90be7464076": {
+   "SOURCE_GUID": "2d1d3b16-68b6-41db-b871-f90be7464076",
+   "编号": "R-2-4700-2026-0143",
+   "决定税号": "90314990",
+   "商品名称": "平整度测试仪",
+   "规格型号": "PS600T",
+   "发布单位": "武汉海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-4700-2026-0143_90314990.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=2d1d3b16-68b6-41db-b871-f90be7464076"
   }
  },
  "mofcom": {
@@ -27431,7 +27444,7 @@
    "摘要": "为贯彻落实《横琴粤澳深度合作区建设总体方案》要求，进一步便利澳门特别行政区与横琴粤澳深度合作区（以下简称合作区）"
   }
  },
- "last_run": "2026-12-08 01:51",
+ "last_run": "2026-12-09 01:52",
  "exportcontrol": {
   "https://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202611/1339.html": {
    "标题": "中华人民共和国两用物项出口管制清单",
