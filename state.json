@@ -27273,6 +27273,32 @@
    "失效原因": "",
    "PDF文件": "R-2-0100-2026-0148_22030000.pdf",
    "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=b36d0884-6575-4ac8-ad48-0d45c8b7577c"
+  },
+  "acb97450-fc15-4b7b-8e9d-587ddf9745d5": {
+   "SOURCE_GUID": "acb97450-fc15-4b7b-8e9d-587ddf9745d5",
+   "编号": "R-2-5200-2026-0189",
+   "决定税号": "84798999",
+   "商品名称": "震动刀切割机",
+   "规格型号": "VC9-1670T/N-4SCCD-AT",
+   "发布单位": "黄埔海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-5200-2026-0189_84798999.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=acb97450-fc15-4b7b-8e9d-587ddf9745d5"
+  },
+  "771fd372-f951-449e-b6bb-1286f8bb5f2d": {
+   "SOURCE_GUID": "771fd372-f951-449e-b6bb-1286f8bb5f2d",
+   "编号": "R-2-5100-2026-0260",
+   "决定税号": "71069210",
+   "商品名称": "银颗粒蒸发料",
+   "规格型号": "直径6mm*长度6mm；约1.8克/颗",
+   "发布单位": "广州海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-5100-2026-0260_71069210.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=771fd372-f951-449e-b6bb-1286f8bb5f2d"
   }
  },
  "mofcom": {
@@ -27430,6 +27456,20 @@
    "栏目": "商务部政策发布",
    "抓取日期": "2026-12-14",
    "摘要": "来源：安全与管制局 类型：原创 2026-12-14 10:00"
+  },
+  "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_6d09987a153344c9a8198f4b0f648fde.html": {
+   "标题": "关于发布获得2027年蔺草及蔺草制品出口配额招标投标资格企业名单和第一次招标系数的通知",
+   "URL": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_6d09987a153344c9a8198f4b0f648fde.html",
+   "栏目": "商务部政策发布",
+   "抓取日期": "2026-12-15",
+   "摘要": "按照商务部公告2026年第64号（《2027年蔺草及蔺草制品出口配额招标公告》）"
+  },
+  "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_0ad91037fec4407f9d49e28eadfad03b.html": {
+   "标题": "商务部关于印发国家服务业扩大开放综合试点示范建设第四批最佳实践案例的函",
+   "URL": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_0ad91037fec4407f9d49e28eadfad03b.html",
+   "栏目": "商务部政策发布",
+   "抓取日期": "2026-12-15",
+   "摘要": "国家服务业扩大开放综合试点示范（以下简称试点示范）是党中央、国务院部署的重要开放举措，自2015年5月国务院批准在北京率先实施以来，已形成“1（北京示范区）+4（天津等4省市）"
   }
  },
  "customs": {
@@ -27646,7 +27686,7 @@
    "摘要": "根据风险分析结果，自本公告发布之日起，解除土耳其高致病性禽流感疫情禁令。"
   }
  },
- "last_run": "2026-12-14 02:19",
+ "last_run": "2026-12-15 02:11",
  "exportcontrol": {
   "https://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202611/1339.html": {
    "标题": "中华人民共和国两用物项出口管制清单",
