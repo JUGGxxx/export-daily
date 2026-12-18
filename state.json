@@ -27390,6 +27390,45 @@
    "失效原因": "",
    "PDF文件": "R-2-5100-2026-0263_85437099.pdf",
    "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=078f8598-982b-4aef-8823-e45a7c462a4d"
+  },
+  "0b254b23-2ff1-41c3-8f32-fa627c274c2d": {
+   "SOURCE_GUID": "0b254b23-2ff1-41c3-8f32-fa627c274c2d",
+   "编号": "R-2-4700-2026-0151",
+   "决定税号": "39139000",
+   "商品名称": "胰岛素吸附填料",
+   "规格型号": "品牌： PuraBead HF ；型号：3160-10000",
+   "发布单位": "武汉海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-4700-2026-0151_39139000.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=0b254b23-2ff1-41c3-8f32-fa627c274c2d"
+  },
+  "8ba6e6a1-2858-43ca-9e2f-636e8516e0eb": {
+   "SOURCE_GUID": "8ba6e6a1-2858-43ca-9e2f-636e8516e0eb",
+   "编号": "R-2-4700-2026-0150",
+   "决定税号": "29242990",
+   "商品名称": "磷酸奥司他韦",
+   "规格型号": "无型号",
+   "发布单位": "武汉海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-4700-2026-0150_29242990.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=8ba6e6a1-2858-43ca-9e2f-636e8516e0eb"
+  },
+  "12c2cfd5-943c-453d-82fd-0844ae347bfd": {
+   "SOURCE_GUID": "12c2cfd5-943c-453d-82fd-0844ae347bfd",
+   "编号": "R-2-2200-2026-0402",
+   "决定税号": "90138090",
+   "商品名称": "平行光管",
+   "规格型号": "无",
+   "发布单位": "上海海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-2200-2026-0402_90138090.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=12c2cfd5-943c-453d-82fd-0844ae347bfd"
   }
  },
  "mofcom": {
@@ -27801,7 +27840,7 @@
    "摘要": "（2026年12月7日海关总署令第288号公布 自2027年6月15日起施行）"
   }
  },
- "last_run": "2026-12-17 01:30",
+ "last_run": "2026-12-18 01:31",
  "exportcontrol": {
   "https://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202611/1339.html": {
    "标题": "中华人民共和国两用物项出口管制清单",
@@ -28223,6 +28262,22 @@
    "日期": "2026-12-11",
    "抓取日期": "2026-12-12",
    "摘要": "问：近日，美国会公布了《2027财年国防授权法案》审议文本，其中纳入《硬件技术控制多边协同法案》（MATCH法案）"
+  },
+  "https://exportcontrol.mofcom.gov.cn/article/gndt/202612/1347.html": {
+   "标题": "商务部新闻发言人就将德国辛德豪瑟材料有限公司移出出口管制管控名单答记者问",
+   "URL": "https://exportcontrol.mofcom.gov.cn/article/gndt/202612/1347.html",
+   "栏目": "出口管制信息网·国内动态",
+   "日期": "2026-12-15",
+   "抓取日期": "2026-12-18",
+   "摘要": "问：2026年12月14日，商务部对外发布公告，将德国辛德豪瑟材料有限公司移出出口管制管控名单，请问有何考虑？"
+  },
+  "https://exportcontrol.mofcom.gov.cn/article/gndt/202612/1346.html": {
+   "标题": "商务部新闻发言人就美对量子、半导体领域相关物项实施出口管制事答记者问",
+   "URL": "https://exportcontrol.mofcom.gov.cn/article/gndt/202612/1346.html",
+   "栏目": "出口管制信息网·国内动态",
+   "日期": "2026-12-15",
+   "抓取日期": "2026-12-18",
+   "摘要": "问：美东时间12月11日，美商务部在《联邦纪事》发布新规，对量子、半导体领域4类物项新增实施出口管制。请问商务部对此有何评论？"
   }
  },
  "exportcontrol_att": {
