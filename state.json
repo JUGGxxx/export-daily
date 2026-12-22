@@ -27494,6 +27494,84 @@
    "失效原因": "",
    "PDF文件": "R-2-0200-2026-0062_73269090.pdf",
    "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=b3f19ec9-6ee4-4d7b-820d-c061b7c64d8f"
+  },
+  "761f498f-04f8-466f-b34b-4c3aee101658": {
+   "SOURCE_GUID": "761f498f-04f8-466f-b34b-4c3aee101658",
+   "编号": "R-2-2300-2026-0188",
+   "决定税号": "85439090",
+   "商品名称": "电解槽用嵌件",
+   "规格型号": "INSERT-O2",
+   "发布单位": "南京海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-2300-2026-0188_85439090.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=761f498f-04f8-466f-b34b-4c3aee101658"
+  },
+  "6729c969-5aec-4c71-af83-9e0e582475d5": {
+   "SOURCE_GUID": "6729c969-5aec-4c71-af83-9e0e582475d5",
+   "编号": "R-2-2300-2026-0187",
+   "决定税号": "90318010",
+   "商品名称": "400G误码仪",
+   "规格型号": "400G误码仪（QDD光源平台）、型号:ITS-QD01 ITL-QD01",
+   "发布单位": "南京海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-2300-2026-0187_90318010.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=6729c969-5aec-4c71-af83-9e0e582475d5"
+  },
+  "1512f74d-d277-4d98-bd7a-dd324eea6cd3": {
+   "SOURCE_GUID": "1512f74d-d277-4d98-bd7a-dd324eea6cd3",
+   "编号": "R-2-2300-2026-0186",
+   "决定税号": "89059090",
+   "商品名称": "海底岩石安装（抛石）船",
+   "规格型号": "规格：船总长166.80米，型宽40.00米，型深9.5米，无型号",
+   "发布单位": "南京海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-2300-2026-0186_89059090.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=1512f74d-d277-4d98-bd7a-dd324eea6cd3"
+  },
+  "dc2c8f00-5889-447c-b8ea-38cfae6b01f6": {
+   "SOURCE_GUID": "dc2c8f00-5889-447c-b8ea-38cfae6b01f6",
+   "编号": "R-2-2300-2026-0185",
+   "决定税号": "84293090",
+   "商品名称": "电动矿山机械（铲运机）",
+   "规格型号": "型号：LH517",
+   "发布单位": "南京海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-2300-2026-0185_84293090.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=dc2c8f00-5889-447c-b8ea-38cfae6b01f6"
+  },
+  "bc84fe8a-97d2-4120-b117-5841923919b4": {
+   "SOURCE_GUID": "bc84fe8a-97d2-4120-b117-5841923919b4",
+   "编号": "R-2-2300-2026-0184",
+   "决定税号": "84248999",
+   "商品名称": "点助焊剂机",
+   "规格型号": "型号：Q-6800",
+   "发布单位": "南京海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-2300-2026-0184_84248999.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=bc84fe8a-97d2-4120-b117-5841923919b4"
+  },
+  "6b77f176-9aa0-4a80-9259-f03aa72720ae": {
+   "SOURCE_GUID": "6b77f176-9aa0-4a80-9259-f03aa72720ae",
+   "编号": "R-2-9000-2026-0009",
+   "决定税号": "14049090",
+   "商品名称": "干的山竹果皮",
+   "规格型号": "厚/硬果壳，干的，不可直接食用",
+   "发布单位": "西安海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-9000-2026-0009_14049090.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=6b77f176-9aa0-4a80-9259-f03aa72720ae"
   }
  },
  "mofcom": {
@@ -27926,7 +28004,7 @@
    "摘要": "（2026年12月7日海关总署令第288号公布 自2027年6月15日起施行）"
   }
  },
- "last_run": "2026-12-21 01:54",
+ "last_run": "2026-12-22 01:36",
  "exportcontrol": {
   "https://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202611/1339.html": {
    "标题": "中华人民共和国两用物项出口管制清单",
