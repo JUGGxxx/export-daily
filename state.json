@@ -27611,6 +27611,45 @@
    "失效原因": "",
    "PDF文件": "R-2-0100-2026-0152_84289090.pdf",
    "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=35876f0e-2b14-4935-a2db-e187e962b688"
+  },
+  "2c64f7a6-a147-4292-b9b0-d6cb9ecbb762": {
+   "SOURCE_GUID": "2c64f7a6-a147-4292-b9b0-d6cb9ecbb762",
+   "编号": "R-2-5200-2026-0200",
+   "决定税号": "33079000",
+   "商品名称": "洗鼻套装",
+   "规格型号": "YY/XBQ-G2",
+   "发布单位": "黄埔海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-5200-2026-0200_33079000.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=2c64f7a6-a147-4292-b9b0-d6cb9ecbb762"
+  },
+  "91395d9c-0ba4-4951-8143-99f3ccf521d0": {
+   "SOURCE_GUID": "91395d9c-0ba4-4951-8143-99f3ccf521d0",
+   "编号": "R-2-3100-2026-0214",
+   "决定税号": "72171000",
+   "商品名称": "预应力钢丝",
+   "规格型号": "规格:直径6.0mm，卷状",
+   "发布单位": "宁波海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-3100-2026-0214_72171000.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=91395d9c-0ba4-4951-8143-99f3ccf521d0"
+  },
+  "73fc3a35-2011-4744-88bb-782f56cd983a": {
+   "SOURCE_GUID": "73fc3a35-2011-4744-88bb-782f56cd983a",
+   "编号": "R-2-2200-2026-0412",
+   "决定税号": "25120010",
+   "商品名称": "硅藻土",
+   "规格型号": "型号：Celite 610，规格：18KG/包",
+   "发布单位": "上海海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-2200-2026-0412_25120010.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=73fc3a35-2011-4744-88bb-782f56cd983a"
   }
  },
  "mofcom": {
@@ -28051,7 +28090,7 @@
    "摘要": "根据我国相关法律法规和中华人民共和国海关总署（以下称中方）与加拿大食品检验署（以下称加方）关于加拿大宠物食品输华检疫和卫生要求的规定，允许符合以下要求的加拿大宠物食品进口："
   }
  },
- "last_run": "2026-12-23 01:37",
+ "last_run": "2026-12-24 01:36",
  "exportcontrol": {
   "https://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202611/1339.html": {
    "标题": "中华人民共和国两用物项出口管制清单",
