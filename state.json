@@ -27949,6 +27949,58 @@
    "失效原因": "",
    "PDF文件": "R-2-7900-2026-0092_21012000.pdf",
    "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=b6f5b0b2-7d11-4496-92bd-03e992d17472"
+  },
+  "d83e7f6e-3b33-4d0a-b9b6-1d2af45e0577": {
+   "SOURCE_GUID": "d83e7f6e-3b33-4d0a-b9b6-1d2af45e0577",
+   "编号": "R-2-9500-2026-0019",
+   "决定税号": "38249999",
+   "商品名称": "钙铁包芯线",
+   "规格型号": "典型芯料成分有钙(Ca)25%-40%、铁(Fe)57%-72%%、铝(A1)2% Max、其他杂质1%Max。",
+   "发布单位": "兰州海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-9500-2026-0019_38249999.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=d83e7f6e-3b33-4d0a-b9b6-1d2af45e0577"
+  },
+  "a3770d7b-54af-41f4-9a12-8c6e744bff94": {
+   "SOURCE_GUID": "a3770d7b-54af-41f4-9a12-8c6e744bff94",
+   "编号": "R-2-0100-2026-0169",
+   "决定税号": "84193990",
+   "商品名称": "燃油（气）管道式烘丝机",
+   "规格型号": "HDT-3 L3000",
+   "发布单位": "北京海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-0100-2026-0169_84193990.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=a3770d7b-54af-41f4-9a12-8c6e744bff94"
+  },
+  "5c6aaeb6-d9a6-428f-ad1d-5d4fbbed5ad0": {
+   "SOURCE_GUID": "5c6aaeb6-d9a6-428f-ad1d-5d4fbbed5ad0",
+   "编号": "R-2-0100-2026-0167",
+   "决定税号": "25061000",
+   "商品名称": "石英粉",
+   "规格型号": "70/140",
+   "发布单位": "北京海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-0100-2026-0167_25061000.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=5c6aaeb6-d9a6-428f-ad1d-5d4fbbed5ad0"
+  },
+  "479abbcf-16e5-453c-89ca-4104c9b4e7c6": {
+   "SOURCE_GUID": "479abbcf-16e5-453c-89ca-4104c9b4e7c6",
+   "编号": "R-2-5200-2026-0209",
+   "决定税号": "85414100",
+   "商品名称": "LED照明灯",
+   "规格型号": "BALDR S",
+   "发布单位": "黄埔海关",
+   "生效日期": "",
+   "失效日期": "",
+   "失效原因": "",
+   "PDF文件": "R-2-5200-2026-0209_85414100.pdf",
+   "详情页URL": "http://gss.customs.gov.cn/CLSouter2020/Home/ClassifyDisplayYCD?SourceGuid=479abbcf-16e5-453c-89ca-4104c9b4e7c6"
   }
  },
  "mofcom": {
@@ -28162,6 +28214,20 @@
    "栏目": "商务部政策发布",
    "抓取日期": "2026-12-30",
    "摘要": "各省、自治区、直辖市及计划单列市、新疆生产建设兵团商务主管部门："
+  },
+  "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_6ef0dbd9d6d74446bf580df58275fd4a.html": {
+   "标题": "商务部公告2026年第74号 公布调整对加拿大反歧视措施",
+   "URL": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_6ef0dbd9d6d74446bf580df58275fd4a.html",
+   "栏目": "商务部政策发布",
+   "抓取日期": "2026-12-31",
+   "摘要": "2025年3月8日，商务部（以下称调查机关）发布2025年第11号公告，公布就加拿大对华相关限制措施进行反歧视调查的裁定并采取反歧视措施。"
+  },
+  "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_0729f1d8fe6f4b7a9872162fc7a8177f.html": {
+   "标题": "公布2027年新西兰羊毛和毛条、澳大利亚羊毛进口国别关税配额管理实施细则",
+   "URL": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_0729f1d8fe6f4b7a9872162fc7a8177f.html",
+   "栏目": "商务部政策发布",
+   "抓取日期": "2026-12-31",
+   "摘要": "为实施好《中华人民共和国政府与新西兰政府自由贸易协定》《中华人民共和国政府与澳大利亚政府自由贸易协定》（以下简称《自贸协定》）"
   }
  },
  "customs": {
@@ -28442,7 +28508,7 @@
    "摘要": "根据工作实际，海关总署决定废止《国家出入境检验检疫局、海关总署关于对未列入〈出入境检验检疫机构实施检验检疫的进出境商品目录〉的出入境货物检验检疫通关放行问题的通知》（国检法联〔…"
   }
  },
- "last_run": "2026-12-30 06:58",
+ "last_run": "2026-12-31 07:00",
  "exportcontrol": {
   "https://exportcontrol.mofcom.gov.cn/article/zcfg/gnzcfg/zcfggzqd/202611/1339.html": {
    "标题": "中华人民共和国两用物项出口管制清单",
